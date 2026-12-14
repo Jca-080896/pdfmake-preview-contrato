@@ -75,8 +75,9 @@ var dd = {
               ],
               colSpan: 1
             },
-            { text: '' , colSpan: 3}, {}, {},
-            { text: 'RFC', bold: true, fillColor: '#F1F4F9' },
+            { text: '' , colSpan: 2}, {}, 
+            {text: 'RFC: ', bold: true, fillColor: '#F1F4F9' },
+            { text: 'FOLIO:', bold: true, fillColor: '#F1F4F9' },
             { text: '', colSpan: 2 },
             {}
           ]
@@ -92,15 +93,37 @@ var dd = {
         body: [
           [
             {
-              text: 'SERVICIOS DE TELEFONIA FIJA', colSpan: 5, alignment: 'center', bold: true, fontSize: 9, fillColor: '#F1F4F9'},
+              text: 'SERVICIOS CONTRATADOS', colSpan: 5, alignment: 'center', bold: true, fontSize: 9, fillColor: '#F1F4F9'},
             {}, {}, {}, {}
+          ],
+          [
+            {
+              columns: [
+                { text: 'TELEVISION', bold: true ,  margin: [20, 0, 0, 0]},
+                {
+                  canvas: [{ type: 'rect', x: -10, y: 2, w: 18, h: 7 }],
+                  width: 1, margin: [-88, 0, 0, 0]
+                },
+                { text: 'INTERNET', bold: true ,  margin: [5, 0, 0, 0] },
+                {
+                  canvas: [{ type: 'rect', x: -35, y: 2, w: 18, h: 7 }],
+                  width: 1, margin: [-90, 0, 0, 0]
+                },
+                { text: 'TELEVISION E INTERNET', bold: true ,  margin: [-50, 0, 0, 0] },
+                {
+                  canvas: [{ type: 'rect', x: -35, y: 2, w: 18, h: 7 }],
+                  width: 1, margin: [-80, 0, 0, 0]
+                }
+              ],
+              colSpan: 5
+            },
           ],
         ]
       }
     },
     {
       table: {
-        widths: ['27%', '30%', '19%', '13%', '11%'],
+        widths: ['27%', '25%', '15%', '15%', '18%'],
         body: [
           //folio del contrato, tarifa del servicio
           [
@@ -111,7 +134,7 @@ var dd = {
             },
             { text: 'TARIFA', bold: true, fillColor: '#F1F4F9', margin: [0,10,0,0], border: [false, false, false, false]
             },
-            { text: 'FECHA DE PAGO\nModalida\nPOS PAGO', alignment: 'center', bold: true, fillColor: '#F1F4F9',
+            { text: 'FECHA DE PAGO\nModalidad\nPAGO POR ADELANTADO', alignment: 'center', bold: true, fillColor: '#F1F4F9', FontSize: 7,
               border: [true, false, true, true]
             },
             { text: '', bold: true, border: [false, false, true, true]
@@ -122,16 +145,36 @@ var dd = {
             { text: '', bold: true, alignment: 'center',  border: [true, false, false, false]},
             { text: '', bold: true, fillColor: '#F1F4F9', border: [true, false, false, false]},
             { text: '', bold: true, alignment: 'center', fillColor: '#F1F4F9', border: [false, false, false, false]},
-            { text: 'VIGENCIA DEL\nCONTRATO', alignment: 'center', bold: true, fillColor: '#F1F4F9', border: [true, false, true, false]},
-            { text: 'INFEDINIDO', alignment: 'center', margin: [0,5,0,0], border: [false, false, true, true]}
+            { text: 'VIGENCIA', alignment: 'center', bold: true, fillColor: '#F1F4F9', margin: [0, 11, 0, 0], border: [true, false, true, false]},
+            {
+              columns: [
+                { text: 'INFEDINIDO', bold: true ,margin: [0, 3, 0, 0] },
+                {
+                  canvas: [{ type: 'rect', x: -35, y: 2, w: 18, h: 7 }],
+                  width: 1, margin: [0, 3, 0, 0]
+                }
+              ],
+              border: [false, false, true, false]
+            },
+            
+
           ],
           //mensualidad
           [
             { text: '', border: [true, false, true, true]},
             { text: 'Total Mensualidad', bold: true , fillColor: '#F1F4F9', border: [false, false, true, true]},
-            { text: '$                         M.N.', bold: true , margin: [0,10,0,0], border: [false, true, true, false]},
-            { text: 'PENALIDAD', bold: true, alignment: 'center', margin: [0,3,0,0], border: [false, true, false, true] },
-            { text:'N/A', alignment: 'center', margin: [0,5,0,0], border: [true, false, true, true] }
+            { text: '$                   M.N.', bold: true , margin: [0,10,0,0], border: [false, true, true, false]},
+            { text: 'DEL CONTRATO', bold: true, alignment: 'center', fillColor: '#F1F4F9', margin: [0, 6, 0, 0],border: [false, false, true, true] },
+            {
+              columns: [
+                { text: 'PLAZO MÁXIMO DE DOCE MESES' , bold: true ,margin: [0, 0, 0, 10], alignment: 'center' },
+                {
+                  canvas: [{ type: 'rect', x: -35, y: 2, w: 18, h: 7 }],
+                  width: 1, margin: [-20, 20, 0, 0]
+                }
+              ],
+              border: [false, false, true, false]
+            },
           ],
           //tarifa por reconexion
           [
@@ -151,9 +194,9 @@ var dd = {
                 }
               ]
             },
-            { text: '$                          M.N.', bold: true, margin: [0,9,0,0] },
-            { text: '' , border: [false, false, false, false]},
-            { text: '' , border: [true, false, true, true]}
+            { text: '$                    M.N.', bold: true, margin: [0,9,0,0] },
+            { text: 'PENALIDAD', bold: true , alignment: 'center',border: [false, false, false, false], margin: [0,9,0,0]},
+            { text: 'SIN PENALIDAD' , bold: true ,alignment: 'center', border: [true, true, true, true], margin: [0,9,0,0]}
           ],
           [
             { text: 'En el Estado de cuenta y/o factura se podrá visualizar la fecha de corte del servicio y fecha de pago.', 
@@ -175,27 +218,19 @@ var dd = {
             widths: ['30%', '55%', '10%'],
             body: [
               [
-                { text: 'DATOS DEL EQUIPO entregado en: COMODATO', colSpan: 3, alignment: 'center',  bold: true, fillColor: '#F1F4F9'},
+                { text: 'DATOS DEL EQUIPO MODEM entregado en: VENTA', colSpan: 3, alignment: 'center',  bold: true, fillColor: '#F1F4F9'},
                 {}, {}
               ],
               [
-                { text: 'Equipo Telefónico:', bold: true, fillColor: '#F1F4F9' },
+                { text: 'Marca y Modelo:', bold: true, fillColor: '#F1F4F9' },
                 {},{}
               ],
               [
-                { text: 'Marca:', bold: true, fillColor: '#F1F4F9' },
+                { text: 'Numero de Serie', bold: true, fillColor: '#F1F4F9' },
                 {},{}
               ],
               [
-                { text: 'Modelo:', bold: true, fillColor: '#F1F4F9' },
-                {}, {}
-              ],
-              [
-                { text: 'Número de Serie:', bold: true, fillColor: '#F1F4F9' },
-                {}, {}
-              ],
-              [
-                { text: 'costo', bold: true, fillColor: '#F1F4F9' },
+                { text: 'Numero de Equipos:', bold: true, fillColor: '#F1F4F9' },
                 {}, {}
               ]
             ]
@@ -214,7 +249,7 @@ var dd = {
                 {}, {}, {}
               ],
               [
-                { text: 'Domicilio Instalación:', bold: true },
+                { text: 'Domicilio:', bold: true },
                 { colSpan: 3, text: '' },
                 {}, {}
               ],
@@ -280,18 +315,6 @@ var dd = {
                     {
                       width: 1,
                       canvas: [
-                        { type: 'rect', x: 2, y: 2, w: 18, h: 8, lineWidth: 1 }
-                      ]
-                    },
-                    { text: 'Cheque', margin: [25, 0, 0, 0], bold: true }
-                  ],
-                },
-    
-                {
-                  columns: [
-                    {
-                      width: 1,
-                      canvas: [
                        { type: 'rect', x: 2, y: 2, w: 18, h: 8, lineWidth: 1 }
                       ]
                     },
@@ -306,7 +329,7 @@ var dd = {
                         { type: 'rect', x: 2, y: 2, w: 18, h: 8, lineWidth: 1 }
                       ]
                     },
-                    { text: 'Transferencia Bancaria', margin: [25, 0, 0, 0], bold: true }
+                    { text: 'Tarjeta de crédito o débito', margin: [25, 0, 0, 0], bold: true }
                   ],
                 },
     
@@ -318,7 +341,19 @@ var dd = {
                         { type: 'rect', x: 2, y: 2, w: 18, h: 8, lineWidth: 1 }
                       ]
                     },
-                    { text: 'Depósito a cuenta Bancaria',margin: [25, 0, 0, 0], bold: true }
+                    { text: 'Transferencia bancaria',margin: [25, 0, 0, 0], bold: true }
+                  ],
+                },
+
+                {
+                  columns: [
+                    {
+                      width: 1,
+                      canvas: [
+                        { type: 'rect', x: 2, y: 2, w: 18, h: 8, lineWidth: 1 }
+                      ]
+                    },
+                    { text: 'Déposito a cuenta bancaria',margin: [25, 0, 0, 0], bold: true }
                   ],
                 }
     
@@ -372,13 +407,13 @@ var dd = {
     
           // pociones
           {
-            margin: [120, -20, 0, 0],
+            margin: [117, -20, 0, 0],
             canvas: [
               { type: 'rect', x: 0, y: 0, w: 18, h: 8, lineWidth: 1 }
             ]
           },
           {
-            margin: [159, -8.5, 0, 0],
+            margin: [156, -8.5, 0, 0],
             canvas: [
               { type: 'rect', x: 0, y: 0, w: 18, h: 8, lineWidth: 1 }
             ]
@@ -693,13 +728,13 @@ var dd = {
           ],
           [
             { text: 'TELÉFONO:', bold: true, fillColor: '#F1F4F9', border: [true, true, true, true] },
-            { text: '5547446902', border: [true, true, true, true] },
+            { text: '3153559008', border: [true, true, true, true] },
             { text: 'Disponible las 24 horas del día los 7 días de la semana', border: [true, true, true, true] }
           ],
           [
             { text: 'CORREO ELECTRÓNICO:', bold: true, fillColor: '#F1F4F9', border: [true, true, true, true] },
             { 
-              text: 'contacto@net2alliance.com',
+              text: ' melaquesgs@hotmail.com',
               color: 'blue',
               decoration: 'underline',
               border: [true, true, true, true]
@@ -709,7 +744,7 @@ var dd = {
           [
             { text: 'CENTROS DE ATENCIÓN A CLIENTES:', bold: true, fillColor: '#F1F4F9', border: [true, true, true, true] },
             { 
-              text: 'Consultar horarios disponibles, días disponibles y centros de atención a clientes disponibles en la página de internet www.n2a.mx ',
+              text: 'Consultar horarios disponibles, días disponibles y centros de atención a clientes disponibles en la página de internet www.melaquestelevision.com ',
               colSpan: 2,
               border: [true, true, true, true]
             },
@@ -738,7 +773,7 @@ var dd = {
           ],
             [ 
               {text: '1.	La página del proveedor', bold: true, border: [true, true, true, true], }, 
-              { text: 'https://www.n2a.mx/', color: 'blue', decoration: 'underline', border: [true, true, true, true] } 
+              { text: 'www.melaquestelevision.com', color: 'blue', decoration: 'underline', border: [true, true, true, true] } 
             ],
           [
             { text: 'Buró comercial de PROFECO', bold: true, border: [true, true, true, true] },
@@ -752,7 +787,7 @@ var dd = {
           [
             { text: 'Físicamente en los centros de atención del proveedor', bold: true, border: [true, true, true, true] },
             { 
-              text: 'Consultar centros de atención a clientes en teléfono 331 518 1035',
+              text: 'Centro de atención a clientes en calle Álvaro Obregón, número 222, Colonia Centro, Código Postal 48980, Cihuatlán, Jalisco.',
               border: [true, true, true, true]
             }
           ]
@@ -772,7 +807,7 @@ var dd = {
     
                 {
                   text: [
-                    'LA PRESENTE CARÁTULA SE RIGE CONFORME A LAS CLÁUSULAS DEL CONTRATO DE ADHESIÓN REGISTRADO EN\nPROFECO EL ___/___/2026, CON NÚMERO: _____/2026 DISPONIBLE EN LA SIGUIENTE LIGA',
+                    'LA PRESENTE CARÁTULA SE RIGE CONFORME A LAS CLÁUSULAS DEL CONTRATO DE ADHESIÓN REGISTRADO EN PROFECO EL 04/03/2026, CON NÚMERO: 126/2022 DISPONIBLE EN LA SIGUIENTE LIGA',
                     {
                       text: '\nhttps://burocomercial.profeco.gob.mx/',
                       color: 'blue',
@@ -789,7 +824,7 @@ var dd = {
                 },
     
                 {
-                  text: 'LAS FIRMAS INSERTAS ABAJO SON LA ACEPTACIÓN DE LA PRESENTE CARÁTULA Y CLAUSULADO DEL CONTRATO CON NÚMERO _______________________',
+                  text: 'LAS FIRMAS INSERTAS ABAJO SON LA ACEPTACIÓN DE LA PRESENTE CARÁTULA Y CLAUSULADO DEL CONTRATO CON NÚMERO 126-2022',
                   bold: true,
                   margin: [0, 10, 0, 0]
                 }
@@ -808,7 +843,7 @@ var dd = {
       stack: [
     
         {
-          text: 'Este contrato se firmó por duplicado en la Ciudad de _______________, a ___ de ____________ de ______.',
+          text: 'Este contrato se firmó por duplicado en la Ciudad de (Ciudad), a (dia) de (mes) de (año).',
           margin: [0, 5, 0, 0], alignment: 'center'
         },
     
@@ -860,7 +895,7 @@ var dd = {
       margin: [0, 10, 0, 5],
       stack: [
         {
-          text: 'CONTRATO DE PRESTACIÓN DE SERVICIO DE TELEFONIA FIJA QUE CELEBRA POR UNA PARTE EL PROVEEDOR Y POR OTRA PARTE EL SUSCRIPTOR, AL TENOR DE LO SIGUIENTE.',
+          text: 'CONTRATO DE PRESTACIÓN DE SERVICIO DE INTERNET Y/O TELEVISIÓN QUE CELEBRA UNA PARTE EL PROVEEDOR Y POR OTRA PARTE EL SUSCRIPTOR, AL TENOR DE LO SIGUIENTE.',
           bold: true,
           alignment: 'justify',
         },
@@ -935,61 +970,71 @@ var dd = {
             {
               text: [
                 { text: 'PRIMERA: OBJETO DEL CONTRATO. ', bold: true },
-                'El PROVEEDOR se obliga a prestar el servicio de Telefonía Fija, (en adelante el Servicio), de manera continua, uniforme, regular y eficiente, a cambio del pago de la tarifa, plan o paquete que el SUSCRIPTOR haya seleccionado en la carátula del presente contrato.'
+                'EL PROVEEDOR se obliga a prestar el servicio de Internet y/o Televisión de Paga (en adelante el Servicio), de manera conjunta o separada continua, uniforme, regular y eficiente, a cambio del pago de la tarifa, plan o paquete que el SUSCRIPTOR haya seleccionado en la carátula del presente contrato, los cuales no podrán ser menores a los índices y parámetros de calidad que establezca el Instituto Federal de Telecomunicaciones (en adelante IFT), ni menores a los ofrecidos implícitamente o contratados en el presente instrumento.'
               ],
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
-              text: 'El SERVICIO que se obliga a prestar el PROVEEDOR no podrá ser menor a los índices y parámetros de calidad que establezca el Instituto Federal de Telecomunicaciones (en adelante IFT), ni menores a los ofrecidos implícitamente o contratados en el presente instrumento',
-             alignment: 'justify',
-              margin: [5, 0, 0, 5]
-            },
-    
-            {
               text: [
                 'El presente contrato ',
-                { text: 'se regirá bajo el esquema de mensualidades fijas DE POSPAGO ABIERTO', bold: true },
-                'por lo que el suscriptor accede a pagar mensualmente: i) una renta fija mensual o cargo fijo por tener a su disposición un servicio o paquete integrado de servicios y ii) cualquier otro cargo correspondiente a las unidades consumidas adicionales a las contenidas en el plan o paquete contratados, contratación de servicios adicionales y/o la utilización de otros servicios que se encuentren disponibles, los cuales le serán facturados en la siguiente fecha de corte.'
+                { text: 'se regirá bajo el esquema de mensualidades fijas POR ADELANTADO,', bold: true },
+                'es decir se va a pagar el servicio de manera previa a utilizarlo, dicho esquema va a operar',
+                { text: 'bajo los términos y condiciones del pospago exceptuando el momento de pago del servicio. ', bold: true },
+              ],
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: [
+                { text: 'SEGUNDA: VIGENCIA.', bold: true },
+                'Este contrato NO obliga a un plazo forzoso, por lo que al tener una vigencia indeterminada el SUSCRIPTOR puede darlo por terminado en cualquier momento, SIN penalidad alguna y sin necesidad de recabar autorización del PROVEEDOR, únicamente se tendrá que dar aviso a este último a través del mismo medio en el cual contrató el servicio o por los medios de contacto señalados en la carátula del presente contrato.'
               ],
               alignment: 'justify',
               margin: [5, 0, 0, 10]
             },
-    
             {
-              text: 'El PROVEEDOR es el único responsable frente al SUSCRIPTOR por la prestación del SERVICIO, así como, de los bienes o servicios adicionales contratados. ',
-             alignment: 'justify',
-              margin: [5, 0, 0, 5]
-            },
-    
-            {
-              text: 'Todo lo pactado o contratado entre el SUSCRIPTOR y el PROVEEDOR  de manera verbal o electrónica se le debe confirmar  por escrito al SUSCRIPTOR a través del medio que En caso de que el equipo terminal se encuentre en reparación o mantenimiento, el PROVEEDOR debe suspender el cobro del SERVICIO por el periodo que dure la revisión, reparación y/o mantenimiento de dicho equipo terminal, excepto cuando el PROVEEDOR acredite que el SUSCRIPTOR está haciendo uso del servicio o le haya proporcionado un equipo sustituto. ',
-              alignment: 'justify',
-              margin: [5, 0, 0, 5]
-            },
-
-            {
-              text: 'El SUSCRIPTOR tendrá un plazo de 30 días hábiles posteriores al robo o siniestro para presentar copia certificada de la constancia correspondiente levantada ante una Autoridad Competente, que acredite el objeto de robo o siniestro para que no tenga costo la reposición del equipo.',
+              text: 'Sin perjuicio de lo anterior, las partes pueden pactar en el presente Contrato que se establezca un plazo máximo de permanencia por la adquisición de alguna promoción vigente o por mutuo acuerdo misma que no excederá de doce meses y darlo por terminado en cualquier momento, sin penalidad alguna.',
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
-              text: 'Cuando el Equipo provisto en comodato,  sea robado o sea objeto de algún siniestro, el SUSCRIPTOR deberá dar aviso inmediato al PROVEEDOR, en un plazo que no excederá de veinticuatro horas posteriores al evento para la reposición del Equipo y para suspender el cobro del SERVICIO hasta que el SUSCRIPTOR tenga otro equipo para poder recibir el SERVICIO.',
+              text: 'Aquellos SUSCRIPTORES que opten por la opción de plazo máximo de permanencia serán beneficiados con descuentos en el costo de instalación y con promociones durante la vigencia de su contrato, mismas que estarán previamente registradas en el Instituto Federal de Telecomunicaciones, y que podrán ser consultadas en la oficina de atención a clientes, en la página de internet del PROVEEDOR, y en la página del Instituto Federal de Telecomunicaciones.',
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
-              text: 'El SUSCRIPTOR tendrá un plazo de 30 días hábiles posteriores al robo o siniestro para presentar copia certificada de la constancia correspondiente levantada ante una Autoridad Competente, que acredite el objeto de robo o siniestro para que no tenga costo la reposición del equipo.',
+              text: 'El PROVEEDOR debe comunicar de manera fehaciente al SUSCRIPTOR que el plazo forzoso está por concluir con al menos 30 (treinta) días de anticipación a que termine dicho plazo, a través de la factura correspondiente, vía mensaje de texto o a través de medios físicos, electrónicos, digitales o de cualquier otra nueva tecnología que lo permita.',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'En caso de que el equipo terminal se encuentre en reparación o mantenimiento, el PROVEEDOR debe suspender el cobro del SERVICIO por el periodo que dure la revisión, reparación y/o mantenimiento de dicho equipo terminal, excepto cuando el PROVEEDOR acredite que el SUSCRIPTOR está haciendo uso del servicio o le haya proporcionado un equipo sustituto.',
+              alignment: 'justify',
+              margin: [5, 100, 0, 5]
+            },
+            {
+              text: 'No obstante lo anterior, se recomienda al SUSCRIPTOR que utilice el equipo terminal conectado a un regulador de voltaje o no break, toda vez que no se hará válida la garantía por fallas relacionadas con variación de voltaje.',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'Si el equipo terminal dado en venta, es robado o sea objeto de algún siniestro, el SUSCRIPTOR deberá dar aviso inmediato al PROVEEDOR, en un plazo que no excederá de veinticuatro horas posteriores al evento, para suspender el cobro del SERVICIO hasta que el SUSCRIPTOR tenga otro equipo para poder recibir el SERVICIO, sin que el PROVEEDOR tenga obligación de reponer el equipo.',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'El SUSCRIPTOR tendrá un plazo de 30 días hábiles posteriores al robo o siniestro para presentar copia certificada de la constancia correspondiente levantada ante una Autoridad Competente, que acredite el objeto de robo o siniestro, de lo contrario se le empezaran a realizar los cargos mensuales como si tuviese el equipo terminal.',
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
               text: [
-                { text: 'CUARTA: INSTALACIÓN Y ACTIVACIÓN DEL SERVICIO. ', bold: true },
-                'La entrega e instalación del equipo terminal no podrá ser mayor a 10 días hábiles a partir de la firma del presente contrato. '
+                { text: 'CUARTA: INSTALACIÓN.', bold: true },
+                'La entrega e instalación del equipo terminal no podrá ser mayor a 10 días hábiles a partir de la firma del presente contrato.'
               ],
               alignment: 'justify',
-              margin: [5, 0, 0, 5]
+              margin: [5, 0, 0, 10]
             },
             {
               text: 'En caso de que el PROVEEDOR no pueda iniciar la prestación del servicio por causas atribuibles a él por imposibilidad física o técnica para la instalación del equipo, debe devolver al SUSCRIPTOR las cantidades que haya pagado por concepto de anticipo, en un plazo no mayor de 30 días hábiles siguientes a la fecha límite establecida para la instalación, y se tendrá por terminado el contrato de adhesión sin responsabilidad para el SUSCRIPTOR debiendo pagar el PROVEEDOR, una penalidad equivalente al 20% de las cantidades que haya recibido por concepto de anticipo, por su incumplimiento en los casos atribuibles a él.',
@@ -997,15 +1042,10 @@ var dd = {
               margin: [5, 0, 0, 5]
             },
             {
-              text: 'El SUSCRIPTOR puede negarse, sin responsabilidad alguna para él, a la instalación o activación del servicio ante la negativa del personal del PROVEEDOR a identificarse y/o a mostrar la orden de trabajo. Situación que debe informar al PROVEEDOR en ese momento.',
-              alignment: 'justify',
-              margin: [5, 0, 0, 5]
-            },
-            {
               text: [
-                { text: 'QUINTA: TARIFAS', bold: true },
-                ' Las tarifas del servicio se encuentran inscritas en el Registro Público de Concesiones del IFT y pueden ser consultadas en la página del IFT',
-                { text: ' www.ift.org.mx.', bold: true , color: 'blue', decoration: 'underline',},
+                { text: 'QUINTA: TARIFAS.', bold: true },
+                'Las tarifas del servicio se encuentran inscritas en el Registro Público de Concesiones del IFT y pueden ser consultadas en la página del IFT ',
+                { text: 'www.ift.org.mx.', fillColor: '#F1F4F9', color: 'blue', decoration: 'underline' },
               ],
               alignment: 'justify',
               margin: [5, 0, 0, 5]
@@ -1016,25 +1056,30 @@ var dd = {
               margin: [5, 0, 0, 5]
             },
             {
-              text: 'el cargo indebido correspondiente y se deberá bonificar el 20% sobre el monto del cargo realizado indebidamente.',
+              text: 'Los planes, paquetes, cobertura donde el PROVEEDOR puede prestar el servicio y tarifas se pueden consultar por los medios establecidos en la carátula del presente contrato.',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'Por ningún motivo se modificará el precio de lo contratado durante la vigencia de su contrato al SUSCRIPTOR que haya optado por contrato por tiempo máximo de permanencia.',
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
               text: [
-                { text: 'OCTAVA: MODIFICACIONES.', bold: true },
-                ' El PROVEEDOR dará aviso al SUSCRIPTOR, cuando menos con 15 días naturales de anticipación, de cualquier cambio en los términos y condiciones originalmente contratados. Dicho aviso deberá ser notificado, a través de medios físicos o electrónicos o digitales o de cualquier otra nueva tecnología que lo permita.'
+                { text: 'SEXTA: SERVICIOS ADICIONALES.', bold: true },
+                'El PROVEEDOR puede ofrecer servicios y7o productos adicionales al SERVICIO originalmente contratado siempre y cuando cuente con el consentimiento expreso del SUSCRIPTOR para tal efecto y el SUSCRIPTOR lo solicite y autorice a través de medios físicos o electrónicos o digitales o de cualquier otra nueva tecnología que lo permita. El PROVEEDOR deberá contar con la opción de ofrecer al SUSCRIPTOR cada servicio adicional o producto por separado, debiendo dar a conocer el precio previamente a su contratación.' 
               ],
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
-              text: 'En caso de que el SUSCRIPTOR no esté de acuerdo con el cambio de los términos y condiciones originalmente contratados, podrá optar por exigir el cumplimiento forzoso del contrato bajo las condiciones en que se firmó el mismo, o a solicitar la terminación del presente contrato sin penalidad alguna para el SUSCRIPTOR.',
+              text: ' ',
               alignment: 'justify',
-              margin: [5, 0, 0, 5]
+              margin: [5, 10, 0, 5]
             },
             {
-              text: 'El PROVEEDOR deberá obtener el consentimiento del SUSCRIPTOR a través de medios físicos o electrónicos o digitales o de cualquier otra nueva tecnología que lo permita, para poder dar por terminado el presente contrato con la finalidad de sustituirlo por otro, o bien para la modificación de sus términos y condiciones. No se requerirá dicho consentimiento cuando la modificación genere un beneficio en favor del SUSCRIPTOR.',
+              text: 'En caso de que el contrato sea celebrado a un plazo forzoso, el PROVEEDOR no puede modificar las condiciones ofrecidas y pactadas, salvo que medie autorización del Consumidor, por cualquier medio establecido en la Ley.',
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
@@ -1045,202 +1090,189 @@ var dd = {
             },
             {
               text: [
-                { text: 'NOVENA: SUSPENSIÓN DEL SERVICIO.', bold: true },
-                ' El PROVEEDOR podrá suspender el Servicio, previa notificación por escrito al SUSCRIPTOR, si este último incurre en cualquiera de los siguientes supuestos:'
+                { text: 'NOVENA: SUSPENSIÓN DEL SERVICIO', bold: true },
+                'El PROVEEDOR podrá suspender el Servicio, previa notificación por escrito al SUSCRIPTOR, a través de los medios físicos o electrónicos o digitales o de cualquier otra nueva tecnología que lo permita o del medio que él elija, si este último incurre en cualquiera de los siguientes supuestos:' 
               ],
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
               text: [
-                { text: '1.  ', bold: true },
-                'Por pagos parciales de la tarifa aplicable al SERVICIO.'
-              ],
-              alignment: 'justify',
-              margin: [5, 2, 0, 5]
-            },
-            {
-              text: [
-                { text: '2.  ', bold: true },
-                'Por falta de pago del SERVICIO después de 5 días naturales posteriores a la fecha de pago señalada en la carátula del presente contrato.'
-              ],
-              alignment: 'justify',
-              margin: [5, 2, 0, 5]
-            },
-            {
-              text: [
-                { text: '3.  ', bold: true },
-                'Por utilizar el servicio de manera contraria a lo previsto en el contrato y/o a las disposiciones aplicables en materia de telecomunicaciones.'
-              ],
-              alignment: 'justify',
-              margin: [5, 2, 0, 5]
-            },
-            {
-              text: [
-                { text: '4.  ', bold: true },
-                'Por alterar, modificar o mover el equipo terminal'
-              ],
-              alignment: 'justify',
-              margin: [5, 2, 0, 5]
-            },
-            {
-              text: [
-                { text: '5.  ', bold: true },
-                'Por declaración judicial o administrativa.'
-              ],
-              alignment: 'justify',
-              margin: [5, 2, 0, 5]
-            },
-            {
-              text: 'Una vez solucionada la causa que originó la suspensión del servicio, el PROVEEDOR deberá reanudar la prestación del servicio en un periodo máximo de 48 horas, debiendo pagar los pagos de reconexión, el cual no podrá ser superior al 20% del pago de una mensualidad.',
-              alignment: 'justify',
-              margin: [5, 0, 0, 5]
-            },
-            {
-              text: [
-                { text: '2.  ', bold: true },
-                'Reflejar en el siguiente estado de cuenta o factura, la bonificación y/o compensación realizada, y'
-              ],
-              alignment: 'justify',
-              margin: [5, 1, 0, 5]
-            },
-            {
-              text: [
-                { text: '3.  ', bold: true },
-                'Dicha bonificación y/o compensación se efectuará por los medios que pacten las partes.'
-              ],
-              alignment: 'justify',
-              margin: [5, 1, 0, 5]
-            },
-            {
-              text: [
-                { text: 'DÉCIMA SEGUNDA: TERMINACIÓN Y CANCELACIÓN DEL CONTRATO. ', bold: true },
-                'El Presente contrato se podrá cancelar por cualquiera de las partes sin responsabilidad para ellas en los siguientes casos:'
-              ],
-              alignment: 'justify',
-              margin: [5, 3, 0, 5]
-            },
-            {
-              text: [
-                { text: 'a) ', bold: true },
-                'Por la imposibilidad permanente del PROVEEDOR para continuar con la prestación del SERVICIO, ya sea por caso fortuito o fuerza mayor.'
+                { text: '1.', bold: true },
+                'Por pagos parciales de la tarifa aplicable al SERVICIO.' 
               ],
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
               text: [
-                { text: 'b) ', bold: true },
-                'b)	Si el SUSCRIPTOR no subsana en un término de 90 días naturales cualquiera de las causas que dieron origen a la suspensión del SERVICIO.'
+                { text: '2.', bold: true },
+                'Por falta de pago del SERVICIO después de 10 días naturales posteriores a la fecha de pago señalada en la carátula del presente contrato.' 
               ],
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
               text: [
-                { text: 'c) ', bold: true },
-                'Si el SUSCRIPTOR conecta aparatos adicionales por su propia cuenta, subarrienda, cede o en cualquier forma traspasa los derechos establecidos en el contrato, sin la autorización previa y por escrito del PROVEEDOR.'
+                { text: '3.', bold: true },
+                'Por utilizar el servicio de manera contraria a lo previsto en el contrato y/o a las disposiciones aplicables en materia de telecomunicaciones. ' 
               ],
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
               text: [
-                { text: 'd) ', bold: true },
-                'Si el PROVEEDOR no presta el SERVICIO en la forma y términos convenidos, contratados, ofrecidos o implícitos en la información desplegada en la publicidad del proveedor, así como con los índices y parámetros de calidad contratados o establecidos por el IFT.'
+                { text: '4.', bold: true },
+                'Por alterar, modificar o mover el equipo terminal.' 
               ],
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
               text: [
-                { text: 'e) ', bold: true },
-                'Si el SUSCRIPTOR proporciona información falsa al PROVEEDOR para la contratación del Servicio.'
+                { text: '5.', bold: true },
+                'Por declaración judicial o administrativa.' 
+              ],
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'Una vez solucionada la causa que originó la suspensión del servicio, el PROVEEDOR deberá reanudar la prestación del servicio en un periodo máximo de 48 horas, debiendo pagar el SUSCRIPTOR los pagos de reconexión, lo cual no podrá ser superior al 20% del pago de una mensualidad',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: [
+                { text: 'DÉCIMA: CONTINUIDAD DEL SERVICIO Y BONIFICACIONES POR INTERRUPCIÓN. ', bold: true },
+                'El proveedor deberá bonificar y compensar al suscriptor en los siguientes casos: ' 
               ],
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
               text: [
-                { text: 'f) ', bold: true },
-                'En caso de modificación unilateral de los términos, condiciones y tarifas establecidas en el presente contrato por parte del PROVEEDOR.'
+                { text: '1.', bold: true },
+                'Cuando',
+                 { text: 'por causas atribuibles a el PROVEEDOR ', bold: true },
+                 'no se preste el servicio de telecomunicaciones en la forma y términos convenidos, contratados, ofrecidos o implícitos o información desplegada en la publicidad del proveedor, así como con los índices y parámetros de calidad contratados o establecidos por el IFT, éste debe de compensar al SUSCRIPTOR la parte proporcional del precio del servicio, plan o paquete que se dejó de prestar y como bonificación al menos el 20% del monto del periodo de afectación de la prestación del servicio.',
               ],
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
               text: [
-                { text: 'g) ', bold: true },
-                'Por cualquier otra causa prevista en la legislación aplicable y vigente.'
+                { text: '2.', bold: true },
+                'Cuando la interrupción del servicio sea',
+                 { text: 'por casos fortuitos o de fuerza mayor,', bold: true },
+                 'si la misma dura más de 72 horas consecutivas siguientes al reporte que realice el SUSCRIPTOR, el PROVEEDOR hará la compensación por la parte proporcional del periodo en que se dejó de prestar el servicio contratado, la cual se verá reflejada en el siguiente recibo y/o factura. Además, el PROVEEDOR deberá bonificar por lo menos el 20% del monto del periodo de afectación. ',
               ],
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
               text: [
-                { text: 'h) ', bold: true },
-                'El SUSCRIPTOR puede cancelar, sin el pago de penas convencionales, los servicios de telecomunicaciones contratados al PROVEEDOR cuando se haya solicitado la portabilidad del número y ésta no se ejecute dentro de las 24 horas, por causas no imputables al SUSCRIPTOR.'
+                { text: '3.', bold: true },
+                'Cuando se interrumpa el servicio por alguna',
+                 { text: 'causa previsible', bold: true },
+                 'que repercuta de manera generalizada o significativa en la prestación del servicio, la misma no podrá afectar el servicio por más de 72 horas consecutivas; el PROVEEDOR dejará de cobrar al SUSCRIPTOR la parte proporcional del precio del servicio que se dejó de prestar, y deberá bonificar por lo menos el 20% del monto del periodo que se afectó.',
               ],
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
               text: [
-                { text: 'i) ', bold: true },
-                'Será causa de terminación del servicio de telefonía la ejecución de la portabilidad numérica, los demás servicios contratados pueden continuar activos en los términos establecidos en el presente contrato.'
+                { text: '4.', bold: true },
+                'Cuando el PROVEEDOR realice',
+                 { text: 'cargos indebidos,', bold: true },
+                 'deberá bonificar el 20% sobre el monto del cargo realizado indebidamente.',
               ],
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
-              text: 'El SUSCRIPTOR podrá dar por terminado el contrato en cualquier momento, dando únicamente el aviso al proveedor a través del mismo medio en el cual contrató el servicio, o a través los medios físicos o electrónicos o digitales o de cualquier otra ',
+              text: 'A partir de que el PROVEEDOR reciba la llamada por parte del SUSCRIPTOR para reportar las fallas y/o interrupciones en el SERVICIO, el PROVEEDOR procederá a verificar el tipo de falla y con base en ello, se determinará el tiempo necesario para la',
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
-              text: 'En caso de que el PROVEEDOR ofrezca condiciones más favorables a uno o más suscriptores situados en supuestos equivalentes o similares, el SUSCRIPTOR puede exigir las mismas condiciones, siempre y cuando sea posible técnicamente para la prestación del Servicio.',
+              text: 'ataques de usuarios de internet, por lo que PROVEEDOR no será responsable de cualquier daño y perjuicio causado al SUSCRIPTOR por los hechos antes mencionados.',
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
-              text: [
-                { text: 'DECIMA SEXTA: PROTECCIÓN DE DATOS PERSONALES. ', bold: true },
-                'El PROVEEDOR está obligado a proteger y tratar conforme a la normatividad aplicable, los datos personales que le sean proporcionados por el SUSCRIPTOR.  '
-              ],
+              text: 'EL PROVEEDOR no es responsable de la configuración de dispositivos que resulten necesarios para el uso concurrente del o de los Equipos Personales. ',
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
-              text: 'El PROVEEDOR debe poner a disposición del SUSCRIPTOR el aviso de privacidad para que pueda ejercer alguno de sus derechos, de conformidad con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.',
-              alignment: 'justify',
-              margin: [5, 0, 0, 5]
-            },
-            {
-              text: 'El PROVEEDOR para utilizar la información del SUSCRIPTOR con fines mercadotécnicos o publicitarios; así como para enviarle publicidad sobre bienes, productos o servicios, debe obtener el consentimiento expreso en la carátula del presente contrato.',
+              text: 'El PROVEEDOR cumplirá con la neutralidad de las redes que se encuentra establecida en Ley Federal de Telecomunicaciones y Radiodifusión y en los lineamientos que en su momento emita el Instituto Federal de Telecomunicaciones.',
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
               text: [
-                { text: 'DÉCIMA SÉPTIMA: CONSULTAS, DUDAS, ACLARACIONES Y QUEJAS. ', bold: true },
-                'EL SUSCRIPTOR podrá presentar sus quejas por fallas y/o deficiencias en el servicio y/o equipos; así como consultas, contrataciones, cancelaciones, sugerencias y reclamaciones a EL PROVEEDOR de manera gratuita por los medios señalados en la carátula.'
+                { text: 'DÉCIMA CUARTA: CONTROL PARENTAL.', bold: true },
+                'Respecto del servicio de televisión por cable El PROVEEDOR deberá tener disponible para el SUSCRIPTOR que lo solicite, el servicio de control parental (servicio útil para padres y responsables educativos que desean impedir que niños o adolescentes puedan acceder a determinados contenidos) de manera gratuita y publicar de forma clara las características operativas de este servicio y las instrucciones para que el SUSCRIPTOR pueda operar las aplicaciones necesarias para el correcto funcionamiento del mencionado servicio.' 
               ],
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
               text: [
-                { text: 'DÉCIMA OCTAVA: Autoridad Competente. ', bold: true },
-                'La PROFECO es la autoridad competente en materia administrativa para resolver cualquier controversia que se suscite sobre la interpretación o cumplimiento del presente contrato de adhesión.',
-                'Al IFT le corresponde regular y vigilar la calidad de los Servicios de Telecomunicaciones, así como el cumplimiento de las disposiciones administrativas que emita y que sean referidas la Norma Oficial Mexicana NOM-184-SCFI-2018.'
+                { text: 'DÉCIMA QUINTA. ACCESIBILIDAD PARA PERSONAS CON DISCAPACIDAD.', bold: true },
+                'En cuanto a la contratación para usuarios con discapacidad, el PROVEEDOR estará obligado a poner a disposición del SUSCRIPTOR la utilización de otros medios de comunicación para dar a conocer las condiciones establecidas en el presente contrato, los servicios adicionales y los paquetes que ofrezca el PROVEEDOR. ' 
               ],
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
               text: [
-                { text: 'DÉCIMA NOVENA: PROCEDIMIENTO CONCILIATORIO.', bold: true },
-                'Cuando se llegare a iniciar algún procedimiento conciliatorio ante la PROFECO, EL PROVEEDOR no podrá interrumpir los servicios. Si el servicio de telecomunicaciones se suspendió con '
+                { text: 'DÉCIMA SEXTA: NO DISCRIMINACIÓN. ', bold: true },
+                'El PROVEEDOR debe prestar el SERVICIO en condiciones equitativas a todo aquel que lo solicite, sin establecer privilegios o distinciones en forma discriminatoria, respecto de otros SUSCRIPTORES en la misma área de cobertura y en las mismas condiciones de contratación.' 
+              ],
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'En caso de que el PROVEEDOR ofrezca condiciones más favorables a uno o más suscriptores situados en supuestos equivalentes o similares, el SUSCRIPTOR puede exigir las mismas condiciones, siempre y cuando sea posible técnicamente para la prestación del Servicio. ',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: [
+                { text: 'DÉCIMA SÉPTIMA: DATOS PERSONALES.', bold: true },
+                'El PROVEEDOR está obligado a proteger y tratar conforme a la normatividad aplicable, los datos personales que le sean proporcionados por el SUSCRIPTOR. ' 
+              ],
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'El PROVEEDOR debe poner a disposición del SUSCRIPTOR el aviso de privacidad para que pueda ejercer alguno de sus derechos, de conformidad con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares. ',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'El PROVEEDOR para utilizar la información del SUSCRIPTOR con fines mercadotécnicos o publicitarios; así como para enviarle publicidad sobre bienes, productos o servicios, debe obtener el consentimiento expreso en la carátula del presente contrato. ',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: [
+                { text: 'DÉCIMA OCTAVA: CARTA DE DERECHOS MÍNIMOS.', bold: true },
+                'El PROVEEDOR dará a conocer al SUSCRIPTOR la carta de derechos mínimos de los usuarios de los servicios públicos de telecomunicaciones al momento de realizar el procedimiento de contratación del plan respectivo y la mantendrá de manera permanente en su página de Internet.' 
+              ],
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'El PROVEEDOR deberá respetar en todo momento los derechos establecidos en el Acuerdo mediante el cual la Procuraduría Federal del Consumidor y el Instituto Federal de Telecomunicaciones, determinan los derechos mínimos que deben incluirse en la carta a que hace referencia el artículo 191 de la Ley Federal de Telecomunicaciones y Radiodifusión.',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: [
+                { text: 'DÉCIMA NOVENA. QUEJAS POR FALLAS Y/O DEFICIENCIAS EN EL SERVICIO. ', bold: true },
+                ' EL SUSCRIPTOR podrá presentar sus quejas por ' 
               ],
               alignment: 'justify',
               margin: [5, 0, 0, 5]
@@ -1253,136 +1285,212 @@ var dd = {
         {
           width: '50%',
           stack: [
-    
             {
-              text: 'él elija, en un plazo máximo de cinco días hábiles, contados a partir del momento en que se realice el pacto o contratación.',
+              text: 'El PROVEEDOR es el único responsable frente al SUSCRIPTOR por la prestación del SERVICIO, así como, de los bienes o servicios adicionales contratados.',
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
-              text: [
-                { text: 'SEGUNDA: VIGENCIA. ', bold: true },
-                'Este contrato ', { text: 'NO obliga a un plazo forzoso,', bold: true },
-                'por lo que al tener una vigencia indeterminada el SUSCRIPTOR puede darlo por terminado en cualquier momento,',
-                { text: 'SIN penalidad alguna ', bold: true },
-                'y sin necesidad de recabar autorización del PROVEEDOR, únicamente se tendrá que dar aviso a este último a través del mismo medio en el cual contrató el servicio o por los medios de contacto señalados en la carátula.'
-              ],
+              text: 'Todo lo pactado o contratado entre el SUSCRIPTOR y el PROVEEDOR de manera verbal o electrónica se le debe confirmar por escrito al SUSCRIPTOR a través de los medios físicos o electrónicos o digitales o de cualquier otra nueva tecnología que lo permita o del medio que él elija, en un plazo máximo de cinco días hábiles, contados a partir del momento en que se realice el pacto o contratación.',
               alignment: 'justify',
-              margin: [5, 2, 0, 5]
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'Una vez cumplido el plazo forzoso, el presente contrato tendrá una vigencia indeterminada, por lo que el SUSCRIPTOR podrá darlo por terminado en cualquier momento, sin penalización alguna, y sin necesidad de recabar autorización del PROVEEDOR, únicamente dando el aviso correspondiente. ',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
             },
             {
               text: [
                 { text: 'TERCERA: EQUIPO TERMINAL.', bold: true },
-                'Los equipos y accesorios que son necesarios para recibir el SERVICIO son propiedad del PROVEEDOR mismos que se entregan al SUSCRIPTOR en',
-                { text: 'COMODATO ', bold: true },
-                '(en préstamo). El SUSCRIPTOR  se  compromete a la guarda, custodia y conservación del (los) equipo(s), durante todo el tiempo que se encuentre en su poder, hasta la terminación del presente contrato y deberán ser devueltos al PROVEEDOR, presentando únicamente el desgaste natural por el paso del tiempo, y por su parte el PROVEEDOR se obliga a dar mantenimiento a los equipos y accesorios para la adecuada prestación del SERVICIO.'
+                'El equipo terminal (modem) mismo que se entrega al SUSCRIPTOR en ',
+                { text: 'VENTA', bold: true },
+                'el cual es por la cantidad de $_________ (________________________________ pesos 00/100 M.N.). El equipo terminal tiene una garantía de seis meses, para hacer efectiva la garantía deberá de presentarse el equipo con únicamente el desgaste natural por el paso del tiempo, y que la falla del equipo no sea por el mal uso del equipo (las recomendaciones de uso del equipo son entregadas al momento de comprar el equipo). ',
               ],
               alignment: 'justify',
-              margin: [5, 2, 0, 5]
+              margin: [5, 0, 0, 5]
             },
-            {
-              text: 'El PROVEEDOR puede ofrecer planes o paquetes que incluyan los servicios y/o productos que considere convenientes, siempre y cuando tenga el consentimiento expreso del SUSCRIPTOR para tal efecto. Sin embargo no puede obligar al SUSCRIPTOR a contratar servicios adicionales como requisito para la contratación o continuación de la prestación del SERVICIO.',
+           {
+              text: 'Cuando las fallas que se presenten en el equipo y accesorios sean atribuibles al SUSCRIPTOR, el PROVEEDOR no se obliga a realizar de manera gratuita las reparaciones necesarias, teniendo que pagar el SUSCRIPTOR por las reparaciones o bien en comprar un nuevo equipo terminal para seguir teniendo el servicio, sin embargo cuando las fallas que se presenten en el equipo y accesorios no sean atribuibles al SUSCRIPTOR, el PROVEEDOR se obliga a realizar de manera gratuita las reparaciones necesarias en tanto este contrato permanezca vigente. Ambas partes deberán coordinarse para establecer la fecha y hora en que se llevarán a cabo dichas actividades. El personal designado por el PROVEEDOR se debe de identificar y mostrar al SUSCRIPTOR la orden de trabajo expedida por el PROVEEDOR.',
               alignment: 'justify',
-              margin: [5, 2, 0, 5]
+              margin: [5, 0, 0, 5]
             },
             {
-              text: 'El SUSCRIPTOR puede cancelar los servicios adicionales al SERVICIO originalmente contratado en cualquier momento, por los medios señalados en la carátula para tales efectos, para lo que el PROVEEDOR tiene un plazo máximo de 5 días naturales a partir de dicha manifestación para cancelarlo, sin que ello implique la suspensión o cancelación de la prestación del SERVICIO originalmente contratado. La cancelación de los Servicios adicionales al SERVICIO originalmente contratado no exime al SUSCRIPTOR del pago de las cantidades adeudadas por los servicios adicionales utilizados.',
+              text: 'El SUSCRIPTOR puede negarse, sin responsabilidad alguna para él, a la instalación o activación del servicio ante la negativa del personal del PROVEEDOR a identificarse y/o a mostrar la orden de trabajo. Situación que debe informar al PROVEEDOR en ese momento.',
               alignment: 'justify',
-              margin: [5, 2, 0, 5]
+              margin: [5, 0, 0, 5]
             },
             {
-              text: [
-                { text: 'SÉPTIMA: ESTADO DE CUENTA RECIBO Y/O FACTURA.', bold: true },
-                'El PROVEEDOR debe entregar gratuitamente en el domicilio del SUSCRIPTOR, con al menos 10 días naturales antes de la fecha de vencimiento del plazo para el pago del SERVICIO contratado, un estado de cuenta, recibo y/o factura el cual deberá de contener de manera desglosada la descripción de los cargos, costos, conceptos y naturaleza del SERVICIO y de los servicios adicionales contratados.',
-              ],
+              text: 'Sin embargo, el PROVEEDOR no puede obligar al SUSCRIPTOR a contratar los servicios y/o productos adicionales como requisito para la contratación o continuación de la prestación del SERVICIO originalmente contratado.',
               alignment: 'justify',
-              margin: [5, 2, 0, 5]
+              margin: [5, 0, 0, 5]
             },
             {
-              text: 'El SUSCRIPTOR puede pactar con el PROVEEDOR para que, en sustitución de la obligación referida, pueda consultarse el citado estado de cuenta y/o factura, a través de cualquier medio físico o electrónico o digital o de cualquier otra nueva tecnología que lo permita y que al efecto se acuerde entre ambas partes.',
+              text: 'El PROVEEDOR puede ofrecer planes o paquetes que incluyan los servicios y/o productos que considere convenientes, siempre y cuando tenga el consentimiento expreso del SUSCRIPTOR para tal efecto. Sin embargo, no puede obligar al SUSCRIPTOR a contratar servicios adicionales como requisito para la contratación o continuación de la prestación del SERVICIO. ',
               alignment: 'justify',
-              margin: [5, 2, 0, 5]
+              margin: [5, 0, 0, 5]
             },
             {
-              text: 'La fecha, forma y lugares de pago se pueden consultar por los medios señalados en la carátula del presente contrato.',
-              alignment: 'justify',
-              margin: [5, 2, 0, 5]
-            },
-            {
-              text: 'Tratándose de cargos indebidos, el PROVEEDOR deberá efectuar la devolución correspondiente dentro de un plazo no mayor a los 5 días hábiles posteriores a la reclamación. Dicha devolución se efectuará por el mismo medio en el que se realizó ',
-              alignment: 'justify',
-              margin: [5, 2, 0, 5]
-            },
-            {
-              text: [
-                { text: 'DÉCIMA: CONTINUIDAD DEL SERVICIO Y BONIFICACIONES POR INTERRUPCIÓN. ', bold: true },
-                'El proveedor deberá bonificar y compensar al suscriptor en los siguientes casos:',
-              ],
-              alignment: 'justify',
-              margin: [5, 3, 0, 5]
-            },
-            {
-              text: [
-                { text: '1.  ', bold: true },
-                'Cuando ',
-                { text: 'no se preste el servicio de telecomunicaciones en la forma y términos convenidos, contratados, ofrecidos o implícitos o información desplegada en la publicidad del proveedor, así como con los índices y parámetros de calidad contratados o establecidos por el IFT, éste debe de compensar al consumidor la parte proporcional del precio del servicio, plan o paquete que se dejó de prestar y como bonificación al menos el 20% del monto del periodo de afectación de la prestación del servicio.'},
-              ],
-              alignment: 'justify',
-              margin: [5, 3, 0, 5]
-            },
-            {
-              text: [
-                { text: '2.  ', bold: true },
-                'Cuando la interrupción del servicio sea  ',
-                { text: 'por casos fortuitos o de fuerza mayor, '},
-                'si la misma dura más de 24 horas consecutivas siguientes al reporte que realice el SUSCRIPTOR, el PROVEEDOR hará la compensación por la parte proporcional del periodo en que se dejó de prestar el servicio contratado, la cual se verá reflejada en el siguiente recibo y/o factura. Además, el PROVEEDOR deberá bonificar por lo menos el 20% del monto del periodo de afectación. '
-              ],
-              alignment: 'justify',
-              margin: [5, 3, 0, 5]
-            },
-            {
-              text: [
-                { text: '3.  ', bold: true },
-                'Cuando se interrumpa el servicio por alguna ',
-                { text: 'causa previsible  '},
-                'que repercuta de manera generalizada o significativa en la prestación del servicio, la misma no podrá afectar el servicio por más de 24 horas consecutivas; el PROVEEDOR dejará de cobrar al  SUSCRIPTOR la parte proporcional del precio del servicio que se dejó de prestar, y deberá bonificar por lo menos el  20% del monto del periodo que se afectó.'
-              ],
-              alignment: 'justify',
-              margin: [5, 3, 0, 5]
-            },
-            {
-              text: [
-                { text: '4.  ', bold: true },
-                'Cuando el PROVEEDOR realice ',
-                { text: 'cargos indebidos, '},
-                'deberá bonificar el 20% sobre el monto del cargo realizado indebidamente.'
-              ],
-              alignment: 'justify',
-              margin: [5, 3, 0, 5]
-            },
-            {
-              text: 'A partir de que el PROVEEDOR reciba la llamada por parte del SUSCRIPTOR para reportar las fallas y/o interrupciones en el SERVICIO, el PROVEEDOR procederá a verificar el tipo de falla y con base en ello, se determinará el tiempo necesario para la reparación, el cual no puede exceder las 24 horas siguientes a la recepción del reporte. ',
+              text: 'El SUSCRIPTOR puede cancelar los servicios adicionales al SERVICIO originalmente contratado en cualquier momento, por los medios señalados en la carátula para tales efectos, para lo que el PROVEEDOR tiene un plazo máximo de 5 días naturales a partir de dicha manifestación para cancelarlo, sin que ello implique la suspensión o cancelación de la prestación del SERVICIO originalmente contratado. La cancelación de los Servicios adicionales al SERVICIO originalmente contratado no exime al SUSCRIPTOR del pago de las cantidades adeudadas por los servicios adicionales utilizados. ',
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
               text: [
-                { text: 'DÉCIMA PRIMERA. MECANISMOS DE BONIFICACIÓN Y COMPENSACIÓN. ', bold: true },
-                'En caso de que proceda la bonificación y/o compensación, el PROVEEDOR se obliga a: ',
+                { text: 'SÉPTIMA: ESTADO DE CUENTA RECIBO Y/O FACTURA.', bold: true },
+                'El PROVEEDOR debe entregar gratuitamente en el domicilio del SUSCRIPTOR, con al menos 10 días naturales antes de la fecha de vencimiento del plazo para el pago del SERVICIO contratado, un estado de cuenta, recibo y/o factura el cual deberá de contener de manera desglosada la descripción de los cargos, costos, conceptos y naturaleza del SERVICIO y de los servicios adicionales contratados.'
               ],
               alignment: 'justify',
-              margin: [5, 3, 0, 5]
+              margin: [5, 0, 0, 10]
+            },
+            {
+              text: 'El SUSCRIPTOR puede pactar con el PROVEEDOR para que, en sustitución de la obligación referida, pueda consultarse el citado estado de cuenta y/o factura, a través de cualquier medio físico o electrónico o digital o de cualquier otra nueva tecnología que lo permita y que al efecto se acuerde entre ambas partes.',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'La fecha, forma y lugares de pago se pueden consultar por los medios señalados en la carátula del presente contrato. ',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'Tratándose de cargos indebidos, el PROVEEDOR deberá efectuar la devolución correspondiente dentro de un plazo no mayor a los 5 días hábiles posteriores a la reclamación. Dicha devolución se efectuará por el mismo medio en el que se realizó el cargo indebido correspondiente y se deberá bonificar el 20% sobre el monto del cargo realizado indebidamente.',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
             },
             {
               text: [
-                { text: '1. ', bold: true },
-                'Realizarlas a más tardar en la siguiente fecha de corte a partir de que se actualice algunos de los supuestos descritos en la cláusula anterior. ',
+                { text: 'OCTAVA: MODIFICACIONES.', bold: true },
+                'El PROVEEDOR dará aviso al SUSCRIPTOR, cuando menos con 15 días naturales de anticipación, de cualquier cambio en los términos y condiciones originalmente contratados. Dicho aviso deberá ser notificado, a través de medios físicos o electrónicos o digitales o de cualquier otra nueva tecnología que lo permita.'
               ],
               alignment: 'justify',
-              margin: [5, 3, 0, 5]
+              margin: [5, 0, 0, 10]
             },
             {
-              text: 'nueva tecnología que lo permita. La cancelación o terminación del Contrato no exime al SUCRIPTOR de pagar al PROVEEDOR los adeudos generados por el/los Servicio(s) efectivamente recibido(s).',
+              text: 'En caso de que el SUSCRIPTOR se oponga al cambio o la modificación de los términos y condiciones del Contrato de adhesión, si éste se encuentra sujeto a un plazo forzoso, puede:',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: [
+                'a) Exigir el cumplimiento forzoso del contrato bajo las condiciones en que se firmó el mismo; o ',
+              ],
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'b) Solicitar, dentro de los 30 (treinta) días naturales siguientes al aviso contemplado en el presente numeral, la rescisión del Contrato de adhesión sin penalización alguna. ',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'El PROVEEDOR deberá obtener el consentimiento del SUSCRIPTOR a través de medios físicos o electrónicos o digitales o de cualquier otra nueva tecnología que lo permita, para poder dar por terminado el presente contrato con la finalidad de sustituirlo por otro, o bien para la modificación de sus términos y condiciones. No se requerirá dicho consentimiento cuando la modificación genere un beneficio en favor del SUSCRIPTOR. ',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'reparación, el cual no puede exceder las 72 horas siguientes a la recepción del reporte. ',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: [
+                { text: 'DÉCIMA PRIMERA. MECANISMOS DE BONIFICACIÓN Y COMPENSACIÓN.OCTAVA: MODIFICACIONES.', bold: true },
+                'En caso de que proceda la bonificación y/o compensación, el PROVEEDOR se obliga a: '
+              ],
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: [
+                { text: '1.', bold: true },
+                'Realizarlas a más tardar en la siguiente fecha de corte a partir de que se actualice algunos de los supuestos descritos en la cláusula anterior. ',
+                 ],
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: [
+                { text: '2.', bold: true },
+                'Reflejar en el siguiente estado de cuenta o factura, la bonificación y/o compensación realizada, y ',
+                 ],
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: [
+                { text: '3.', bold: true },
+                'Dicha bonificación y/o compensación se efectuará por los medios que pacten las partes',
+                 ],
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: [
+                { text: 'DÉCIMA SEGUNDA: TERMINACIÓN Y CANCELACIÓN DEL CONTRATO.', bold: true },
+                'El Presente contrato se podrá cancelar por cualquiera de las partes sin responsabilidad para ellas en los siguientes casos:'
+              ],
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: [
+                { text: 'a)', bold: true },
+                'Por la imposibilidad permanente del PROVEEDOR para continuar con la prestación del SERVICIO, ya sea por caso fortuito o fuerza mayor.',
+                 ],
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: [
+                { text: 'b)', bold: true },
+                'Si el SUSCRIPTOR no subsana en un término de 90 días naturales cualquiera de las causas que dieron origen a la suspensión del SERVICIO.',
+                 ],
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: [
+                { text: 'c)', bold: true },
+                'Si el SUSCRIPTOR conecta aparatos adicionales por su propia cuenta, subarrienda, cede o en cualquier forma traspasa los derechos establecidos en el contrato, sin la autorización previa y por escrito del PROVEEDOR.',
+                 ],
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: [
+                { text: 'd)', bold: true },
+                'Si el PROVEEDOR no presta el SERVICIO en la forma y términos convenidos, contratados, ofrecidos o implícitos en la información desplegada en la publicidad del proveedor, asícomo con los índices y parámetros decalidad contratados o establecidos por el IFT.',
+                 ],
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: [
+                { text: 'e)', bold: true },
+                'Si el SUSCRIPTOR proporciona información falsa al PROVEEDOR para la contratación del Servicio.',
+                 ],
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: [
+                { text: 'f)', bold: true },
+                'En caso de modificación unilateral de los términos, condiciones y tarifas establecidas en el presente contrato por parte del PROVEEDOR.',
+                 ],
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: [
+                { text: 'g)', bold: true },
+                'Por cualquier otra causa prevista en la legislación aplicable y vigente.',
+                 ],
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'El SUSCRIPTOR podrá dar por terminado el contrato en cualquier momento, dando únicamente el aviso al proveedor a través del mismo medio en el cual contrató el servicio, o a través los medios físicos o electrónicos o digitales o de cualquier otra nueva tecnología que lo permita. La cancelación o terminación del Contrato no exime al SUCRIPTOR de pagar al PROVEEDOR los adeudos generados por el/los Servicio(s) efectivamente recibido(s).',
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
@@ -1393,48 +1501,40 @@ var dd = {
             },
             {
               text: [
-                { text: 'DÉCIMA TERCERA: SERVICIO DE TELEFONÍA FIJA EN CASA. ', bold: true },
-                'El SUSCRIPTOR tiene derecho a cambiar de Proveedor de Servicios de Telecomunicaciones conservando su número, de acuerdo a las Reglas de Portabilidad que emita el Instituto y lo señalado en la NOM 184 referente a portabilidad numérica.',
+                { text: 'DÉCIMA TERCERA: USO DEL SERVICIO DE INTERNET.', bold: true },
+                ' La utilización del SERVICIO puede integrar imágenes, sonidos, textos y/o contenidos que se pueden considerar ofensivos o no aptos para menores de edad, por lo que el acceso a los mismos corre por cuenta y riesgo del SUSCRIPTOR'
               ],
-              alignment: 'justify',
-              margin: [5, 3, 0, 5]
-            },
-            {
-              text: [
-                'Cuando el SUSCRIPTOR decida portar su número hacia otra compañía, a partir de la fecha en que se ejecute la portabilidad numérica y sin la exigencia de requisitos adicionales, se dará por terminado el contrato de manera automática la relación contractual con el proveedor,',
-                { text: 'únicamente de aquellos servicios cuya prestación requiera de los números telefónicos a ser portados, por lo que los servicios no requieran de los números telefónicos portados podrán continuar activos.', bold: true },
-              ],
-              alignment: 'justify',
-              margin: [5, 3, 0, 5]
-            },
-            {
-              text: 'Si el presente contrato es celebrado derivado de la portabilidad numérica de EL SUSCRIPTOR; éste tiene derecho a exigir el pago de una pena convencional de al menos el 20% del tiempo que se haya excedido la ejecución de la portación, si la misma no se ejecuta dentro de las 24 horas.',
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
-              text: 'EL SUSCRIPTOR tiene derecho a cancelar, sin el pago de penas convencionales, los servicios de telecomunicaciones contratados a EL PROVEEDOR cuando se haya solicitado la portabilidad del número y ésta no se ejecute dentro de los plazos establecidos, por causa imputables EL SUSCRIPTOR.',
+              text: 'Es responsabilidad del SUSCRIPTOR llevar a cabo las medidas requeridas para cuidar y salvaguardar su información, datos y/o software de su propiedad, de accesos desde internet a sus dispositivos o, en su caso, evitar una contaminación por virus o ',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: ' y/o deficiencias en el servicio y/o equipos; así como consultas, contrataciones, cancelaciones, sugerencias y reclamaciones a EL PROVEEDOR de manera gratuita al teléfono 3153559008 o por los medios señalados en la carátula. ',
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
             {
               text: [
-                { text: 'DÉCIMA TERCERA: SERVICIO DE TELEFONÍA FIJA EN CASA. ', bold: true },
-                'En cuanto a la contratación para usuarios con discapacidad, el PROVEEDOR estará obligado a poner a disposición del SUSCRIPTOR la utilización de otros medios de comunicación para dar a conocer las condiciones establecidas en el presente contrato, los servicios adicionales y los paquetes que ofrezca  el PROVEEDOR.',
+                { text: 'VIGÉSIMA: AUTORIDAD COMPETENTE.', bold: true },
+                'La PROFECO es la autoridad competente en materia administrativa para resolver cualquier controversia que se suscite sobre la interpretación o cumplimiento del presente contrato de adhesión. ' 
               ],
               alignment: 'justify',
-              margin: [5, 3, 0, 5]
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'Al IFT le corresponde regular y vigilar la calidad de los Servicios de Telecomunicaciones, así como el cumplimiento de las disposiciones administrativas que emita y que sean referidas la Norma Oficial Mexicana NOM-184-SCFI2018. ',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
             },
             {
               text: [
-                { text: 'DECIMA QUINTA: NO DISCRIMINACIÓN. ', bold: true },
-                'El PROVEEDOR debe prestar el SERVICIO en condiciones equitativas a todo aquel que lo solicite, sin establecer privilegios o distinciones en forma discriminatoria, respecto de otros SUSCRIPTORES en la misma área de cobertura y en las mismas condiciones de contratación.',
+                { text: 'VIGÉSIMA PRIMERA: PROCEDIMIENTO CONCILIATORIO. ', bold: true },
+                'Cuando se llegare a iniciar algún procedimiento conciliatorio ante la PROFECO, EL PROVEEDOR no podrá interrumpir los servicios. Si el servicio de telecomunicaciones se suspendió con posterioridad a la presentación de la reclamación y previo a la notificación al PROVEEDOR, la PROFECO deberá solicitar restablecer el SERVICIO. Si el servicio se suspende posterior a la notificación de la reclamación, la PROFECO requerirá al PROVEEDOR el restablecimiento del servicio.' 
               ],
-              alignment: 'justify',
-              margin: [5, 3, 0, 5]
-            },
-            {
-              text: 'posterioridad a la presentación de la reclamación y previo a la notificación al PROVEEDOR, la PROFECO deberá solicitar restablecer el SERVICIO. Si el servicio se suspende posterior a la notificación de la reclamación, la PROFECO requerirá al PROVEEDOR el restablecimiento del servicio.',
               alignment: 'justify',
               margin: [5, 0, 0, 5]
             },
@@ -1445,42 +1545,63 @@ var dd = {
             },
             {
               text: [
-                { text: 'VIGÉSIMA: DATOS REGISTRALES. ', bold: true },
-                'Este modelo de Contrato de Adhesión, se encuentra registrado en la Procuraduría Federal del Consumidor, con el número ________ de fecha _____ del mes de ______de 2021.',
+                { text: 'VIGÉSIMA SEGUNDA: DATOS REGISTRALES', bold: true },
+                'Este modelo de Contrato de Adhesión, se encuentra registrado en la Procuraduría Federal del Consumidor, con el número',
+                { text: '126-2022', decoration: 'underline' },
+                'de fecha',
+                { text: '04 del mes demarzo de 2022.', decoration: 'underline' },
               ],
-              alignment: 'justify',
-              margin: [5, 3, 0, 5]
-            },
-            {
-              text: [
-                'Asimismo, el SUSCRIPTOR podrá consultar dicho registro en ',
-                {text: 'https://burocomercial.profeco.gob.mx/ca_spt/RazonSocial!!NombreComercial00-2019.pdf ', color: 'blue', decoration: 'underline'},
-              ],
-              alignment: 'justify',
-              margin: [5, 3, 0, 5]
-            },
-            {
-              text: [
-                'SCAN ME',
-              ],
-              alignment: 'justify',
-              margin: [5, 20, 0, 20]
-            },
-            {
-              text: 'Cualquier diferencia entre el texto del contrato de adhesión registrado ante la Procuraduría Federal del Consumidor y el utilizado en perjuicio del SUSCRIPTOR, se tendrá por no puesta',
-              alignment: 'justify',
-              margin: [5, 2, 0, 5]
-            },
-            {
-              text: 'Cualquier diferencia entre el texto del contrato de adhesión registrado ante la Procuraduría Federal del Consumidor y el utilizado en perjuicio del SUSCRIPTOR, se tendrá por no puesta.',
-              alignment: 'justify',
-              margin: [5, 2, 0, 5]
-            },
-            {
-              text: 'Los contratos de adhesión registrados ante la PROFECO deberán utilizarse en todas sus operaciones comerciales y corresponder fielmente con los modelos de contrato registrados por la misma, estar publicados de manera permanente en la página en Internet del PROVEEDOR y disponibles para su consulta a través de medios electrónicos, digitales o de cualquier otra nueva tecnología que lo permita, sin perjuicio de lo establecido en los Lineamientos Generales de Accesibilidad a Servicios de Telecomunicaciones para los Usuarios con Discapacidad que emita el Instituto.',
               alignment: 'justify',
               margin: [5, 0, 0, 5]
-            }
+            },
+            {
+              text: 'Asimismo, el SUSCRIPTOR podrá consultar dicho registro en ',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'https://burocomercial.profeco.gob.mx/ca_spt/MelaquesTelevisión,S.A.deC.V.!!Telecable126-2022.pdf',
+              alignment: 'justify',
+              margin: [0, 0, 0, 0],
+              color: 'blue',
+              decoration: 'underline',
+              link: 'https://burocomercial.profeco.gob.mx/ca_spt/MelaquesTelevisión,S.A.deC.V.!!Telecable126-2022.pdf',
+            },
+            {
+              text: '',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'Y en el siguientes código:',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: '',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'Generar QR',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: '',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+            {
+              text: 'Cualquier diferencia entre el texto del contrato de adhesión registrado ante la Procuraduría Federal del Consumidor y el utilizado en perjuicio del SUSCRIPTOR, se tendrá por no puesta. ',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
+             {
+              text: 'Los contratos de adhesión registrados ante la PROFECO deberán utilizarse en todas sus operaciones comerciales y corresponder fielmente con los modelos de contrato registrados por la misma, estar publicados de manera permanente en la página en Internet del PROVEEDOR y disponibles para su consulta a través de medios electrónicos, digitales o de cualquier otra nueva tecnología que lo permita, sin perjuicio de lo establecido en los Lineamientos Generales de Accesibilidad a Servicios de Telecomunicaciones para los Usuarios con Discapacidad que emita el Instituto Federal de Telecomunicaciones.',
+              alignment: 'justify',
+              margin: [5, 0, 0, 5]
+            },
           ]
         }
     
@@ -1523,12 +1644,12 @@ var dd = {
               {
                 stack: [
                   { text: "" },
-                  { text: "NET2ALLIANCE", bold: true },
-                  { text: "Atomic Data S.A.", bold: true },
-                  { text: "ADA1809187I2", bold: true },
-                  { text: "calle Indiana 260 Piso 9  Desp.902", bold: true },
-                  { text: "Col. Ciudad de los Deportes C.P. 03710", bold: true },
-                  { text: "Ciudad de México" },
+                  { text: "TELECABLE", bold: true },
+                  { text: "MELAQUE´S TELEVISION S.A. DE C.V", bold: true },
+                  { text: "RFC: MTE0301285Y3.", bold: true },
+                  { text: "Domicilio: Álvaro Obregón, número 222, Colonia Centro", bold: true },
+                  { text: "Código Postal 48980, Villa Obregón.", bold: true },
+                  { text: "Cihuatlán, Jalisco." },
                 ],
                 alignment: "right",
               },
